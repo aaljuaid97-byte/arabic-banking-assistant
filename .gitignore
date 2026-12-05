@@ -1,0 +1,13 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+.env
+.ipynb_checkpoints/
+
+# model weights and large artifacts live on Hugging Face, not GitHub
+*.gguf
+*.safetensors
+*.bin
+checkpoints/
+outputs/
