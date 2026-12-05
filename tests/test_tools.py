@@ -37,7 +37,7 @@ def test_transfer_needs_confirmation():
 
 def test_unknown_beneficiary():
     bank = MockBank()
-    r = bank.execute("transfer_money", {"to_beneficiary": "خالد", "amount": 10, "currency": "SAR"}, confirmed=True)
+    r = bank.execute("transfer_money", {"to_beneficiary": "زياد", "amount": 10, "currency": "SAR"}, confirmed=True)
     assert r["error"]["status"] == "unknown_beneficiary"
 
 

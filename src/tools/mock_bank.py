@@ -5,11 +5,17 @@ search_faq مؤقتاً يرجع رسالة placeholder — نربطه بالا�
 """
 import copy
 from .schemas import validate_call, CONFIRMATION_REQUIRED
+from src.text_utils import normalize_ar
 
 INITIAL_STATE = {
     "customer": "عبدالله",
     "accounts": {"current": 12_450.75, "savings": 38_000.00},
-    "beneficiaries": {"فهد": "SA0380000000608010167519", "أمي": "SA4420000001234567891234", "محمد": "SA1510000011100000011122"},
+    "beneficiaries": {
+        "فهد": "SA0380000000608010167519", "أمي": "SA4420000001234567891234", "محمد": "SA1510000011100000011122",
+        "نورة": "SA2710000000222233334444", "سارة": "SA3810000000333344445555", "خالد": "SA4910000000444455556666",
+        "سلطان": "SA5110000000555566667777", "ريم": "SA6210000000666677778888", "أبوي": "SA7310000000777788889999",
+        "أختي": "SA8410000000888899990000",
+    },
     "cards": {"mada": "active", "credit": "active"},
     "transactions": [
         {"date": "2026-11-25", "desc": "بنده", "amount": -230.50},
@@ -53,7 +59,8 @@ class MockBank:
         return {"ok": True, "transactions": self.state["transactions"]}
 
     def _transfer_money(self, to_beneficiary, amount, currency):
-        if to_beneficiary not in self.state["beneficiaries"]:
+        names = {normalize_ar(n) for n in self.state["beneficiaries"]}
+        if normalize_ar(to_beneficiary) not in names:
             return {"ok": False, "error": {"status": "unknown_beneficiary"}}
         sar = amount * RATES_TO_SAR[currency]
         if sar > self.state["accounts"]["current"]:
