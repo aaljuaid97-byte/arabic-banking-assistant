@@ -23,13 +23,13 @@ VAL_SHARE, SEED = 0.10, 42
 def load(name):
     path = os.path.join(P, name)
     if not os.path.exists(path):
-        sys.exit(f"❌ missing {path} — run the previous step first")
+        sys.exit(f"missing {path}")
     return [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
 
 
 def main():
     if not os.path.exists(os.path.join(ROOT, "data", "golden", "golden_test.jsonl")):
-        sys.exit("❌ golden test not found — commit it before building training data")
+        sys.exit("golden test not found")
     convs = []
     for src, fn in SOURCES.items():
         convs += load(fn)

@@ -1,13 +1,13 @@
 """
 تجهيز البيانات الخارجية (يشتغل على Colab لأنه يحتاج إنترنت + مكتبة datasets).
 
-  python data/prepare/prepare_external.py inspect   # المرحلة أ: فحص + جدول ربط ArBanking77 للمراجعة
-  python data/prepare/prepare_external.py build     # المرحلة ب: كتابة الأمثلة بصيغتنا
+  python data/prepare/prepare_external.py inspect   # فحص البيانات + تصدير جدول ربط تصنيفات ArBanking77
+  python data/prepare/prepare_external.py build     # كتابة الأمثلة بصيغة المشروع
 
 المخرجات في data/processed/:
   afc_report.json            تقرير Arabic_Function_Calling (تكرار، تداخل train/test، اللهجات)
   afc.jsonl                  ~1500 مثال بصيغتنا مع قائمة أدوات لكل مثال
-  arbanking_label_map.csv    ربط كل تصنيف ArBanking77 بإجراء — يُراجَع يدوياً قبل build
+  arbanking_label_map.csv    الربط الآلي لكل تصنيف (المعتمد: data/prepare/arbanking_label_map_reviewed.csv)
   arbanking.jsonl            ~1000 مثال بصيغتنا
 """
 import csv, json, os, random, re, sys
@@ -30,6 +30,10 @@ def load_afc():
     return load_dataset("HeshamHaroon/Arabic_Function_Calling")
 
 
+MIN_FN_ROWS = 50                                       # دوال بأقل من 50 سطر = أخطاء في البيانات
+CONFLICTING_FNS = {"transfer_money", "convert_currency"}  # نفس مجال أدواتنا لكن بمعاملات مختلفة → تلخبط النموذج
+
+
 def infer_schemas(rows):
     """الداتا ما فيها تعريف أدوات: نستنتجه من المعاملات المستخدمة مع كل دالة."""
     keys, types, counts, domains = defaultdict(Counter), defaultdict(dict), Counter(), {}
@@ -47,6 +51,8 @@ def infer_schemas(rows):
             types[f][k] = t if types[f].get(k, t) == t else "string"
     schemas = {}
     for f, n in counts.items():
+        if n < MIN_FN_ROWS or f in CONFLICTING_FNS:
+            continue
         props = {k: {"type": types[f][k]} for k in keys[f]}
         req = [k for k, c in keys[f].items() if c / n >= 0.9]
         schemas[f] = {"name": f, "description": f"{domains[f]}: {f.replace('_', ' ')}",
@@ -150,16 +156,19 @@ def arb_inspect():
             w.writerow([lab, n, map_label(lab), ex])
     print(f"ArBanking77 train rows: {len(tr)} | labels: {len(cnt)} | splits: { {k: len(v) for k, v in ds.items()} }")
     print("mapping:", dict(Counter(map_label(l) for l in cnt)))
-    print(f"→ راجع {path} قبل build")
+    print(f"label map: {path}")
 
 
 def arb_build(per_label=14):
     from datasets import load_dataset
     tr = load_dataset("SinaLab/ArBanking77")["train"]
-    overrides = {}
-    p = os.path.join(OUT, "arbanking_label_map.csv")
-    if os.path.exists(p):                              # التعديلات اليدوية بعد المراجعة لها الأولوية
-        overrides = {r["label"]: r["mapped_to"] for r in csv.DictReader(open(p, encoding="utf-8"))}
+    p = os.path.join(ROOT, "data", "prepare", "arbanking_label_map_reviewed.csv")   # الجدول بعد المراجعة اليدوية
+    if not os.path.exists(p):
+        sys.exit("arbanking_label_map_reviewed.csv not found")
+    overrides = {r["label"]: r["mapped_to"] for r in csv.DictReader(open(p, encoding="utf-8"))}
+    missing = set(tr["label"]) - set(overrides)
+    if missing:
+        sys.exit(f"labels not in reviewed map: {missing}")
     by_label = defaultdict(list)
     for t, l in zip(tr["text"], tr["label"]):
         by_label[l].append(t)
@@ -170,10 +179,12 @@ def arb_build(per_label=14):
             continue
         R.shuffle(texts)
         for t in texts[:per_label]:
-            if m == "block_card":
+            if m.startswith("block_card"):
                 nl = normalize_ar(lab)
                 stolen = any(k in nl for k in STOLEN_KW); lost = any(k in nl for k in LOST_KW)
                 reason = None if (stolen and lost) else ("stolen" if stolen else ("lost" if lost else None))
+                if ":" in m:                               # سبب محدد في الجدول، مثل block_card:suspicious
+                    reason = m.split(":")[1]
                 args = {"reason": reason} if reason else {}
                 missing = ["card_type"] + ([] if reason else ["reason"])
                 exp = {"action": "clarify", "tool": "block_card", "arguments": args, "missing": missing}

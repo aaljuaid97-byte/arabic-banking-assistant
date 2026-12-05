@@ -1,7 +1,7 @@
 """
 بنك وهمي: بيانات عميل افتراضي + تنفيذ الأدوات.
 كل دالة ترجع dict فيه نتيجة يقدر الوكيل يصيغها للعميل.
-search_faq مؤقتاً يرجع رسالة placeholder — نربطه بالاسترجاع في الخطوة 2.
+search_faq يبحث في أسئلة ساب الشائعة عبر BM25 (src/faq/retriever.py).
 """
 import copy
 from .schemas import validate_call, CONFIRMATION_REQUIRED
