@@ -1,0 +1,5 @@
+FROM ./qwen3-4b-arabic-banking-q4_k_m.gguf
+TEMPLATE """{{ .Prompt }}"""
+PARAMETER temperature 0
+PARAMETER num_ctx 4096
+PARAMETER stop "<|im_end|>"
