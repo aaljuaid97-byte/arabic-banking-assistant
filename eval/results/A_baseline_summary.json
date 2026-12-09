@@ -1,0 +1,83 @@
+{
+ "all": {
+  "n": 151,
+  "json_valid": 100.0,
+  "action_correct": 76.8,
+  "tool_correct": 86.3,
+  "args_exact": 69.6,
+  "turn_correct": 59.6,
+  "args_f1": 78.0
+ },
+ "dialect=saudi": {
+  "n": 95,
+  "json_valid": 100.0,
+  "action_correct": 73.7,
+  "tool_correct": 83.1,
+  "args_exact": 60.0,
+  "turn_correct": 52.6,
+  "args_f1": 71.2
+ },
+ "case=valid_call": {
+  "n": 32,
+  "json_valid": 100.0,
+  "action_correct": 100.0,
+  "tool_correct": 100.0,
+  "args_exact": 83.9,
+  "turn_correct": 84.4,
+  "args_f1": 89.8
+ },
+ "dialect=msa": {
+  "n": 56,
+  "json_valid": 100.0,
+  "action_correct": 82.1,
+  "tool_correct": 91.9,
+  "args_exact": 86.5,
+  "turn_correct": 71.4,
+  "args_f1": 90.1
+ },
+ "case=missing_args": {
+  "n": 41,
+  "json_valid": 100.0,
+  "action_correct": 80.5,
+  "tool_correct": 90.0,
+  "args_exact": 60.0,
+  "turn_correct": 46.3,
+  "args_f1": 78.5
+ },
+ "case=invalid_values": {
+  "n": 27,
+  "json_valid": 100.0,
+  "action_correct": 48.1,
+  "tool_correct": 100.0,
+  "args_exact": 63.6,
+  "turn_correct": 33.3,
+  "args_f1": 81.8
+ },
+ "case=transfer_confirm": {
+  "n": 19,
+  "json_valid": 100.0,
+  "action_correct": 63.2,
+  "tool_correct": 63.2,
+  "args_exact": 52.6,
+  "turn_correct": 52.6,
+  "args_f1": 58.2
+ },
+ "case=faq": {
+  "n": 19,
+  "json_valid": 100.0,
+  "action_correct": 78.9,
+  "tool_correct": 73.7,
+  "args_exact": 73.7,
+  "turn_correct": 73.7,
+  "args_f1": 73.7
+ },
+ "case=no_tool": {
+  "n": 13,
+  "json_valid": 100.0,
+  "action_correct": 84.6,
+  "tool_correct": 100.0,
+  "args_exact": 100.0,
+  "turn_correct": 84.6,
+  "args_f1": 100.0
+ }
+}
