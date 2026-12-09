@@ -54,6 +54,10 @@ def score_turn(expected: dict, raw_prediction) -> dict:
     r = {"json_valid": json_valid, "action_correct": False, "tool_correct": None,
          "args_exact": None, "args_f1": None, "set_correct": None, "turn_correct": False}
     if not json_valid:
+        if expected["action"] == "tool_call":
+            r.update(tool_correct=False, args_exact=False, args_f1=0.0)
+        elif expected["action"] in ("clarify", "reject"):
+            r["set_correct"] = False
         return r
     act = expected["action"]
     r["action_correct"] = pred.get("action") == act
@@ -89,7 +93,9 @@ def simulate_gold(conv: dict) -> list:
         e = t["expected"]
         if is_system_turn(e):
             if e["system"] == "confirm" and pending:
-                bank.execute(pending["tool"], pending["arguments"], confirmed=True)
+                r = bank.execute(pending["tool"], pending["arguments"], confirmed=True)
+                if e.get("bank_error") and (r.get("ok") or r["error"].get("status") != e["bank_error"]):
+                    raise ValueError(f"expected bank_error {e['bank_error']}, got {r}")
             pending = None
             continue
         if e["action"] != "tool_call":

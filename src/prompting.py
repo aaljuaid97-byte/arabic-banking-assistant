@@ -23,6 +23,7 @@ Rules:
 - "price of X" / "how much is X" means from_currency=X, to_currency="SAR" unless another target is stated.
 - Never assume account_type or period; ask for them.
 - Questions about fees, limits, procedures, cards, the app or ATMs go to search_faq with a self-contained query.
+- A problem with a published fix (ATM debited without cash, captured card, forgotten password) goes to search_faq; a problem that needs staff follow-up (double charge, transfer not received, unknown transaction) goes to open_support_ticket; a card at risk goes to block_card.
 - Use earlier turns: a follow-up may complete or change an earlier request.
 
 Tools:
@@ -42,8 +43,22 @@ def render_tool(t: dict) -> str:
     return f"- {t['name']}({', '.join(parts)}): {t['description']}"
 
 
-def system_prompt(tools=None) -> str:
-    return SYSTEM_TEMPLATE.format(tools="\n".join(render_tool(t) for t in (tools or TOOLS)))
+FEWSHOT = [
+    ("طمني على رصيد التوفير", {"action": "tool_call", "tool": "check_balance", "arguments": {"account_type": "savings"}}),
+    ("حول لصالح", {"action": "clarify", "missing": ["amount"]}),
+    ("سدد فاتورة الكهربا رقم 55 بمية", {"action": "reject", "invalid": ["bill_number"]}),
+    ("وش رسوم البطاقة الائتمانية السنوية؟", {"action": "tool_call", "tool": "search_faq", "arguments": {"query": "رسوم البطاقة الائتمانية السنوية"}}),
+    ("وش رايك في مباراة الهلال؟", {"action": "no_tool"}),
+]
+
+
+def system_prompt(tools=None, fewshot: bool = False) -> str:
+    """fewshot=True لخط الأساس فقط (النموذج الأصلي + prompt قوي). النموذج المضبوط يتدرب ويُشغَّل بدونها."""
+    s = SYSTEM_TEMPLATE.format(tools="\n".join(render_tool(t) for t in (tools or TOOLS)))
+    if fewshot:
+        s += "\n\nExamples (customer message -> output):\n" + "\n".join(
+            f"{u} -> {json.dumps(o, ensure_ascii=False)}" for u, o in FEWSHOT)
+    return s
 
 
 def target_json(expected: dict) -> str:
@@ -60,9 +75,9 @@ def target_json(expected: dict) -> str:
     return json.dumps(out, ensure_ascii=False)
 
 
-def history_messages(turns: list, upto: int, tools=None, filled_args: dict | None = None) -> list:
+def history_messages(turns: list, upto: int, tools=None, filled_args: dict | None = None, fewshot: bool = False) -> list:
     """رسائل المحادثة حتى الدور upto (غير شامل ردّه). أدوار النظام تظهر كرسالة مساعد ثابتة."""
-    msgs = [{"role": "system", "content": system_prompt(tools)}]
+    msgs = [{"role": "system", "content": system_prompt(tools, fewshot)}]
     for i, t in enumerate(turns[: upto + 1]):
         msgs.append({"role": "user", "content": t["user"]})
         if i == upto:
