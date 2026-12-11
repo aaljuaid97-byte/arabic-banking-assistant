@@ -54,7 +54,12 @@ def reject_reply(tool, invalid, reasons=None):
         msg = WHY.get((tool, k))
         if msg is None:
             same_arg = [v for (t, a), v in WHY.items() if a == k]
-            msg = same_arg[0] if len(same_arg) == 1 else f"{ARG_AR.get(k, k)} غير صالح."
+            if len(same_arg) == 1:
+                msg = same_arg[0]
+            elif k == "amount":
+                msg = f"المبلغ غير صالح: التحويل من أكثر من صفر حتى {MAX_TRANSFER:,} ريال، وسداد الفاتورة حتى {MAX_BILL:,} ريال."
+            else:
+                msg = f"{ARG_AR.get(k, k)} غير صالح."
         out.append(msg)
     return " ".join(out)
 
