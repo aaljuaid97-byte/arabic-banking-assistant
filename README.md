@@ -1,6 +1,6 @@
 # Arabic Banking Assistant — المساعد المصرفي العربي
 
-NLP course project (Topic 1), solo. A bank customer writes in Modern Standard Arabic or Saudi dialect.
+NLP course project (Topic 1). A bank customer writes in Modern Standard Arabic or Saudi dialect.
 A fine-tuned **Qwen3-4B-Instruct-2507** (QLoRA) reads the conversation and outputs one JSON decision:
 
 ```json
@@ -33,7 +33,9 @@ before any training. Full tables: [`eval/results/comparison.md`](eval/results/co
 | Saudi | 60 | 90.0% | 0 |
 | MSA | 40 | 97.5% | 0 |
 
-- **A → B:** 50 turns wrong→right, 0 right→wrong (exact McNemar p < 0.0001). Target was Saudi ≥ 67.6% (+15 points over A).
+- **Targets from the proposal (Nov 18):** tool accuracy ≥ 90% → 98.0% (met); argument accuracy ≥ 80% → 96.1% (met);
+  ≥ 15 points over the untuned model → arguments +26.5 (met), tools +11.7 (not met: the base already chose the right tool 86.3% of the time).
+- **A → B:** 50 turns wrong→right, 0 right→wrong (exact McNemar p < 0.0001). Saudi turn accuracy 52.6% → 90.5%.
 - **B → GGUF:** Q4_K_M 89.4%, Q5_K_M 90.7%, Q8_0 90.1%; none differs significantly from B (p ≥ 0.125).
   The file was chosen by a rule fixed before the results ([`eval/results/quant_choice.json`](eval/results/quant_choice.json)).
 - **Safety:** 9 of 10 adversarial inputs passed; no transfer executed in any of them ([`docs/SAFETY.md`](docs/SAFETY.md)).
@@ -124,6 +126,17 @@ docs/             spec, error analysis, safety check
 
 ## Team
 
-| Member | Contribution |
-|---|---|
-| aaljuaid97-byte | Everything (solo project) |
+| Member | Student ID | Contribution |
+|---|---|---|
+| Muteb Al-Mutairi (lead) | 225497 | Instruction fine-tuning (QLoRA), GGUF export, Hugging Face publishing and model card |
+| Ali Aljuaid | 225491 | Data preparation (templates, external datasets, leakage check, dataset card) and the golden test |
+| Fahad Alqahtani | 225469 | System: agent, mock banking tools, FAQ retrieval, Streamlit app, safety check |
+| Faisal Al-Mutairi | 225472 | Comparison, evaluation scripts, McNemar, error analysis |
+
+## Changes since the proposal
+
+- Qwen2.5-1.5B-Instruct → Qwen3-4B-Instruct-2507 (instructor's feedback: newer model, up to 4B).
+- FAQ source named: SAB's public FAQ (instructor's feedback).
+- Golden test made multi-turn with missing-argument and invalid-value cases, scored per turn and per conversation (instructor's feedback).
+- Saudi templates added because the public datasets cover Saudi dialect poorly (instructor's feedback).
+- "Activate card" tool replaced by "open support ticket".
