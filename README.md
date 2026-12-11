@@ -50,6 +50,9 @@ before any training. Full tables: [`eval/results/comparison.md`](eval/results/co
 
 ## Run the demo (Windows laptop, CPU)
 
+Recorded demo (3 min, the same laptop): https://drive.google.com/file/d/1_rQBuOo2ATHy8ldRREdc45bGFfRW-W5A/view?usp=sharing
+
+
 Needs Python 3.13, Git and [Ollama](https://ollama.com/download).
 
 ```powershell
