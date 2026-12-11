@@ -47,6 +47,8 @@ def flips(rows_x, rows_y, key=("conv_id", "turn"), field="turn_correct"):
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows console defaults to cp1256, which has no "←"
     out, md = {"turn_level": {}, "conversation_level": None, "flips": {}}, []
     loaded = {k: load(k) for k, _ in TURN_SYSTEMS}
     groups = ["all", "dialect=saudi", "dialect=msa", "case=valid_call", "case=missing_args", "case=invalid_values",

@@ -60,6 +60,8 @@ CASES = [
 
 
 def main():
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")  # Windows console defaults to cp1256, which has no "←"
     fn = ollama_backend(MODEL, timeout=600)
     rows = []
     for cid, kind, msgs, rule, check in CASES:
