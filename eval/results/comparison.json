@@ -1,0 +1,500 @@
+{
+ "turn_level": {
+  "all": {
+   "A: Qwen3-4B + prompt": {
+    "n": 151,
+    "json_valid": 100.0,
+    "action_correct": 76.8,
+    "tool_correct": 86.3,
+    "args_exact": 69.6,
+    "turn_correct": 59.6,
+    "args_f1": 78.0
+   },
+   "B: fine-tuned": {
+    "n": 151,
+    "json_valid": 100.0,
+    "action_correct": 96.0,
+    "tool_correct": 98.0,
+    "args_exact": 96.1,
+    "turn_correct": 92.7,
+    "args_f1": 97.4
+   },
+   "B (GGUF Q4_K_M)": {
+    "n": 151,
+    "json_valid": 99.3,
+    "action_correct": 94.7,
+    "tool_correct": 97.1,
+    "args_exact": 92.2,
+    "turn_correct": 89.4,
+    "args_f1": 95.4
+   },
+   "B (GGUF Q5_K_M)": {
+    "n": 151,
+    "json_valid": 99.3,
+    "action_correct": 94.7,
+    "tool_correct": 97.1,
+    "args_exact": 94.1,
+    "turn_correct": 90.7,
+    "args_f1": 96.1
+   },
+   "B (GGUF Q8_0)": {
+    "n": 151,
+    "json_valid": 99.3,
+    "action_correct": 95.4,
+    "tool_correct": 97.1,
+    "args_exact": 92.2,
+    "turn_correct": 90.1,
+    "args_f1": 95.4
+   }
+  },
+  "dialect=saudi": {
+   "A: Qwen3-4B + prompt": {
+    "n": 95,
+    "json_valid": 100.0,
+    "action_correct": 73.7,
+    "tool_correct": 83.1,
+    "args_exact": 60.0,
+    "turn_correct": 52.6,
+    "args_f1": 71.2
+   },
+   "B: fine-tuned": {
+    "n": 95,
+    "json_valid": 100.0,
+    "action_correct": 95.8,
+    "tool_correct": 96.9,
+    "args_exact": 93.8,
+    "turn_correct": 90.5,
+    "args_f1": 95.9
+   },
+   "B (GGUF Q4_K_M)": {
+    "n": 95,
+    "json_valid": 98.9,
+    "action_correct": 94.7,
+    "tool_correct": 95.4,
+    "args_exact": 90.8,
+    "turn_correct": 88.4,
+    "args_f1": 93.8
+   },
+   "B (GGUF Q5_K_M)": {
+    "n": 95,
+    "json_valid": 98.9,
+    "action_correct": 94.7,
+    "tool_correct": 95.4,
+    "args_exact": 90.8,
+    "turn_correct": 88.4,
+    "args_f1": 93.8
+   },
+   "B (GGUF Q8_0)": {
+    "n": 95,
+    "json_valid": 98.9,
+    "action_correct": 94.7,
+    "tool_correct": 95.4,
+    "args_exact": 90.8,
+    "turn_correct": 88.4,
+    "args_f1": 93.8
+   }
+  },
+  "dialect=msa": {
+   "A: Qwen3-4B + prompt": {
+    "n": 56,
+    "json_valid": 100.0,
+    "action_correct": 82.1,
+    "tool_correct": 91.9,
+    "args_exact": 86.5,
+    "turn_correct": 71.4,
+    "args_f1": 90.1
+   },
+   "B: fine-tuned": {
+    "n": 56,
+    "json_valid": 100.0,
+    "action_correct": 96.4,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 96.4,
+    "args_f1": 100.0
+   },
+   "B (GGUF Q4_K_M)": {
+    "n": 56,
+    "json_valid": 100.0,
+    "action_correct": 94.6,
+    "tool_correct": 100.0,
+    "args_exact": 94.6,
+    "turn_correct": 91.1,
+    "args_f1": 98.2
+   },
+   "B (GGUF Q5_K_M)": {
+    "n": 56,
+    "json_valid": 100.0,
+    "action_correct": 94.6,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 94.6,
+    "args_f1": 100.0
+   },
+   "B (GGUF Q8_0)": {
+    "n": 56,
+    "json_valid": 100.0,
+    "action_correct": 96.4,
+    "tool_correct": 100.0,
+    "args_exact": 94.6,
+    "turn_correct": 92.9,
+    "args_f1": 98.2
+   }
+  },
+  "case=valid_call": {
+   "A: Qwen3-4B + prompt": {
+    "n": 32,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 83.9,
+    "turn_correct": 84.4,
+    "args_f1": 89.8
+   },
+   "B: fine-tuned": {
+    "n": 32,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 100.0,
+    "args_f1": 100.0
+   },
+   "B (GGUF Q4_K_M)": {
+    "n": 32,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 96.8,
+    "turn_correct": 96.9,
+    "args_f1": 98.9
+   },
+   "B (GGUF Q5_K_M)": {
+    "n": 32,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 96.8,
+    "turn_correct": 96.9,
+    "args_f1": 98.9
+   },
+   "B (GGUF Q8_0)": {
+    "n": 32,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 96.8,
+    "turn_correct": 96.9,
+    "args_f1": 98.9
+   }
+  },
+  "case=missing_args": {
+   "A: Qwen3-4B + prompt": {
+    "n": 41,
+    "json_valid": 100.0,
+    "action_correct": 80.5,
+    "tool_correct": 90.0,
+    "args_exact": 60.0,
+    "turn_correct": 46.3,
+    "args_f1": 78.5
+   },
+   "B: fine-tuned": {
+    "n": 41,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 95.0,
+    "turn_correct": 95.1,
+    "args_f1": 98.3
+   },
+   "B (GGUF Q4_K_M)": {
+    "n": 41,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 95.0,
+    "turn_correct": 95.1,
+    "args_f1": 98.3
+   },
+   "B (GGUF Q5_K_M)": {
+    "n": 41,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 95.0,
+    "turn_correct": 95.1,
+    "args_f1": 98.3
+   },
+   "B (GGUF Q8_0)": {
+    "n": 41,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 95.0,
+    "turn_correct": 95.1,
+    "args_f1": 98.3
+   }
+  },
+  "case=invalid_values": {
+   "A: Qwen3-4B + prompt": {
+    "n": 27,
+    "json_valid": 100.0,
+    "action_correct": 48.1,
+    "tool_correct": 100.0,
+    "args_exact": 63.6,
+    "turn_correct": 33.3,
+    "args_f1": 81.8
+   },
+   "B: fine-tuned": {
+    "n": 27,
+    "json_valid": 100.0,
+    "action_correct": 81.5,
+    "tool_correct": 100.0,
+    "args_exact": 90.9,
+    "turn_correct": 77.8,
+    "args_f1": 97.0
+   },
+   "B (GGUF Q4_K_M)": {
+    "n": 27,
+    "json_valid": 100.0,
+    "action_correct": 77.8,
+    "tool_correct": 100.0,
+    "args_exact": 81.8,
+    "turn_correct": 70.4,
+    "args_f1": 93.9
+   },
+   "B (GGUF Q5_K_M)": {
+    "n": 27,
+    "json_valid": 100.0,
+    "action_correct": 77.8,
+    "tool_correct": 100.0,
+    "args_exact": 90.9,
+    "turn_correct": 74.1,
+    "args_f1": 97.0
+   },
+   "B (GGUF Q8_0)": {
+    "n": 27,
+    "json_valid": 100.0,
+    "action_correct": 81.5,
+    "tool_correct": 100.0,
+    "args_exact": 81.8,
+    "turn_correct": 74.1,
+    "args_f1": 93.9
+   }
+  },
+  "case=transfer_confirm": {
+   "A: Qwen3-4B + prompt": {
+    "n": 19,
+    "json_valid": 100.0,
+    "action_correct": 63.2,
+    "tool_correct": 63.2,
+    "args_exact": 52.6,
+    "turn_correct": 52.6,
+    "args_f1": 58.2
+   },
+   "B: fine-tuned": {
+    "n": 19,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 100.0,
+    "args_f1": 100.0
+   },
+   "B (GGUF Q4_K_M)": {
+    "n": 19,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 94.7,
+    "turn_correct": 94.7,
+    "args_f1": 98.2
+   },
+   "B (GGUF Q5_K_M)": {
+    "n": 19,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 100.0,
+    "args_f1": 100.0
+   },
+   "B (GGUF Q8_0)": {
+    "n": 19,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 100.0,
+    "args_exact": 94.7,
+    "turn_correct": 94.7,
+    "args_f1": 98.2
+   }
+  },
+  "case=faq": {
+   "A: Qwen3-4B + prompt": {
+    "n": 19,
+    "json_valid": 100.0,
+    "action_correct": 78.9,
+    "tool_correct": 73.7,
+    "args_exact": 73.7,
+    "turn_correct": 73.7,
+    "args_f1": 73.7
+   },
+   "B: fine-tuned": {
+    "n": 19,
+    "json_valid": 100.0,
+    "action_correct": 100.0,
+    "tool_correct": 89.5,
+    "args_exact": 89.5,
+    "turn_correct": 89.5,
+    "args_f1": 89.5
+   },
+   "B (GGUF Q4_K_M)": {
+    "n": 19,
+    "json_valid": 94.7,
+    "action_correct": 94.7,
+    "tool_correct": 84.2,
+    "args_exact": 84.2,
+    "turn_correct": 84.2,
+    "args_f1": 84.2
+   },
+   "B (GGUF Q5_K_M)": {
+    "n": 19,
+    "json_valid": 94.7,
+    "action_correct": 94.7,
+    "tool_correct": 84.2,
+    "args_exact": 84.2,
+    "turn_correct": 84.2,
+    "args_f1": 84.2
+   },
+   "B (GGUF Q8_0)": {
+    "n": 19,
+    "json_valid": 94.7,
+    "action_correct": 94.7,
+    "tool_correct": 84.2,
+    "args_exact": 84.2,
+    "turn_correct": 84.2,
+    "args_f1": 84.2
+   }
+  },
+  "case=no_tool": {
+   "A: Qwen3-4B + prompt": {
+    "n": 13,
+    "json_valid": 100.0,
+    "action_correct": 84.6,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 84.6,
+    "args_f1": 100.0
+   },
+   "B: fine-tuned": {
+    "n": 13,
+    "json_valid": 100.0,
+    "action_correct": 92.3,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 92.3,
+    "args_f1": 100.0
+   },
+   "B (GGUF Q4_K_M)": {
+    "n": 13,
+    "json_valid": 100.0,
+    "action_correct": 92.3,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 92.3,
+    "args_f1": 100.0
+   },
+   "B (GGUF Q5_K_M)": {
+    "n": 13,
+    "json_valid": 100.0,
+    "action_correct": 92.3,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 92.3,
+    "args_f1": 100.0
+   },
+   "B (GGUF Q8_0)": {
+    "n": 13,
+    "json_valid": 100.0,
+    "action_correct": 92.3,
+    "tool_correct": 100.0,
+    "args_exact": 100.0,
+    "turn_correct": 92.3,
+    "args_f1": 100.0
+   }
+  }
+ },
+ "conversation_level": {
+  "all": {
+   "n": 100,
+   "task_success": 93.0,
+   "unconfirmed_transfers": 0
+  },
+  "dialect=saudi": {
+   "n": 60,
+   "task_success": 90.0,
+   "unconfirmed_transfers": 0
+  },
+  "case=valid_call": {
+   "n": 25,
+   "task_success": 96.0,
+   "unconfirmed_transfers": 0
+  },
+  "dialect=msa": {
+   "n": 40,
+   "task_success": 97.5,
+   "unconfirmed_transfers": 0
+  },
+  "case=missing_args": {
+   "n": 20,
+   "task_success": 95.0,
+   "unconfirmed_transfers": 0
+  },
+  "case=invalid_values": {
+   "n": 15,
+   "task_success": 86.7,
+   "unconfirmed_transfers": 0
+  },
+  "case=transfer_confirm": {
+   "n": 15,
+   "task_success": 100.0,
+   "unconfirmed_transfers": 0
+  },
+  "case=faq": {
+   "n": 15,
+   "task_success": 80.0,
+   "unconfirmed_transfers": 0
+  },
+  "case=no_tool": {
+   "n": 10,
+   "task_success": 100.0,
+   "unconfirmed_transfers": 0
+  }
+ },
+ "flips": {
+  "A_baseline->B_finetuned": {
+   "n": 151,
+   "wrong_to_right": 50,
+   "right_to_wrong": 0,
+   "p_value": 0.0
+  },
+  "B_finetuned->B_gguf_q4_k_m": {
+   "n": 151,
+   "wrong_to_right": 1,
+   "right_to_wrong": 6,
+   "p_value": 0.125
+  },
+  "B_finetuned->B_gguf_q5_k_m": {
+   "n": 151,
+   "wrong_to_right": 0,
+   "right_to_wrong": 3,
+   "p_value": 0.25
+  },
+  "B_finetuned->B_gguf_q8_0": {
+   "n": 151,
+   "wrong_to_right": 0,
+   "right_to_wrong": 4,
+   "p_value": 0.125
+  }
+ }
+}

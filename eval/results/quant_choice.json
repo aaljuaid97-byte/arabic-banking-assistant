@@ -1,0 +1,10 @@
+{
+ "B_finetuned": 92.7,
+ "gguf": {
+  "q4_k_m": 89.4,
+  "q5_k_m": 90.7,
+  "q8_0": 90.1
+ },
+ "rule": "smallest file within 1 point of B, else q8_0",
+ "chosen": "q8_0"
+}

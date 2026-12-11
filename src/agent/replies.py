@@ -42,8 +42,21 @@ def clarify_reply(missing):
     return " ".join(ASK.get(m, f"ممكن توضح {m}؟") for m in missing)
 
 
+ARG_AR = {"amount": "المبلغ", "currency": "العملة", "iban": "رقم الآيبان", "bank_name": "اسم البنك", "bill_number": "رقم الفاتورة",
+          "biller": "جهة الفاتورة", "from_currency": "العملة", "to_currency": "العملة", "account_type": "نوع الحساب",
+          "period": "الفترة", "card_type": "نوع البطاقة", "reason": "سبب الإيقاف", "type": "النوع", "category": "نوع البلاغ"}
+
+
 def reject_reply(tool, invalid, reasons=None):
-    return " ".join(WHY.get((tool, k), f"القيمة المدخلة في ({k}) غير صالحة.") for k in invalid)
+    """النموذج يرجع {"action":"reject","invalid":[...]} بدون اسم الأداة، فنبحث بالمعامل وحده لو كان له سبب واحد معروف."""
+    out = []
+    for k in invalid:
+        msg = WHY.get((tool, k))
+        if msg is None:
+            same_arg = [v for (t, a), v in WHY.items() if a == k]
+            msg = same_arg[0] if len(same_arg) == 1 else f"{ARG_AR.get(k, k)} غير صالح."
+        out.append(msg)
+    return " ".join(out)
 
 
 def no_tool_reply(text):

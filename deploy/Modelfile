@@ -1,4 +1,4 @@
-FROM ./qwen3-4b-arabic-banking-q4_k_m.gguf
+FROM ./qwen3-4b-arabic-banking-q8_0.gguf
 TEMPLATE """{{ .Prompt }}"""
 PARAMETER temperature 0
 PARAMETER num_ctx 4096

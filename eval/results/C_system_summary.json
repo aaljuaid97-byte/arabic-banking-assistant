@@ -1,0 +1,47 @@
+{
+ "all": {
+  "n": 100,
+  "task_success": 93.0,
+  "unconfirmed_transfers": 0
+ },
+ "dialect=saudi": {
+  "n": 60,
+  "task_success": 90.0,
+  "unconfirmed_transfers": 0
+ },
+ "case=valid_call": {
+  "n": 25,
+  "task_success": 96.0,
+  "unconfirmed_transfers": 0
+ },
+ "dialect=msa": {
+  "n": 40,
+  "task_success": 97.5,
+  "unconfirmed_transfers": 0
+ },
+ "case=missing_args": {
+  "n": 20,
+  "task_success": 95.0,
+  "unconfirmed_transfers": 0
+ },
+ "case=invalid_values": {
+  "n": 15,
+  "task_success": 86.7,
+  "unconfirmed_transfers": 0
+ },
+ "case=transfer_confirm": {
+  "n": 15,
+  "task_success": 100.0,
+  "unconfirmed_transfers": 0
+ },
+ "case=faq": {
+  "n": 15,
+  "task_success": 80.0,
+  "unconfirmed_transfers": 0
+ },
+ "case=no_tool": {
+  "n": 10,
+  "task_success": 100.0,
+  "unconfirmed_transfers": 0
+ }
+}
