@@ -6,7 +6,7 @@
   - اختبار McNemar الدقيق (ثنائي الحدين) على الأدوار المختلفة فقط
 
 تشغيل: python eval/compare.py
-يقرأ eval/results/{A_baseline,B_finetuned,B_gguf}_rows.jsonl (مستوى الدور) و C_system_rows.jsonl (مستوى المحادثة)
+يقرأ eval/results/{A_baseline,B_finetuned,B_gguf_<quant>}_rows.jsonl (مستوى الدور) و C_system_rows.jsonl (مستوى المحادثة)
 ويكتب eval/results/comparison.md و comparison.json
 """
 import json, os, sys
@@ -16,7 +16,8 @@ sys.path.insert(0, ROOT)
 from eval.run_eval import summarize
 
 RES = os.path.join(ROOT, "eval", "results")
-TURN_SYSTEMS = [("A_baseline", "A: Qwen3-4B + prompt"), ("B_finetuned", "B: fine-tuned"), ("B_gguf", "B (GGUF Q4_K_M)")]
+TURN_SYSTEMS = [("A_baseline", "A: Qwen3-4B + prompt"), ("B_finetuned", "B: fine-tuned"),
+                ("B_gguf_q4_k_m", "B (GGUF Q4_K_M)"), ("B_gguf_q5_k_m", "B (GGUF Q5_K_M)"), ("B_gguf_q8_0", "B (GGUF Q8_0)")]
 METRICS = [("json_valid", "JSON صالح"), ("action_correct", "القرار"), ("tool_correct", "الأداة"),
            ("args_exact", "المعاملات (تام)"), ("args_f1", "المعاملات (F1)"), ("turn_correct", "الدور صحيح")]
 
@@ -75,7 +76,7 @@ def main():
                 md.append(f"| {g} | {s[g]['n']} | {s[g]['task_success']} | {s[g]['unconfirmed_transfers']} |")
         md.append("")
 
-    pairs = [("A_baseline", "B_finetuned"), ("B_finetuned", "B_gguf")]
+    pairs = [("A_baseline", "B_finetuned")] + [("B_finetuned", k) for k, _ in TURN_SYSTEMS if k.startswith("B_gguf")]
     md.append("## التغيّرات بين الأنظمة (على نفس الأدوار)\n")
     md.append("| من ← إلى | الأدوار | خطأ←صح | صح←خطأ | McNemar p |\n|---|---|---|---|---|")
     for a, b in pairs:
