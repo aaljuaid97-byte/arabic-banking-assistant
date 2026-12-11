@@ -1,38 +1,126 @@
 # Arabic Banking Assistant — المساعد المصرفي العربي
 
-NLP course project (Topic 1). A customer writes in MSA or Saudi dialect; a fine-tuned
-**Qwen3-4B-Instruct-2507** (QLoRA) turns the message into a JSON tool call, a clarification
-question, a rejection of invalid values, or a no-tool reply. The model runs inside an agent with
-10 mock banking tools, FAQ retrieval (based on SAB's public FAQ), and a confirmation step
-enforced in code before any transfer.
+NLP course project (Topic 1), solo. A bank customer writes in Modern Standard Arabic or Saudi dialect.
+A fine-tuned **Qwen3-4B-Instruct-2507** (QLoRA) reads the conversation and outputs one JSON decision:
 
-> Full plan and fixed decisions: [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md)
+```json
+{"action": "tool_call", "tool": "transfer_money", "arguments": {"to_beneficiary": "فهد", "amount": 500, "currency": "SAR"}}
+{"action": "clarify", "missing": ["account_type"]}
+{"action": "reject", "invalid": ["amount"]}
+{"action": "no_tool"}
+```
 
-## Status
+The model runs inside an agent: 10 mock banking tools, FAQ answers from SAB's public FAQ (our own wording, source URL per entry),
+validation of every argument in code, and a confirmation step enforced in code before any transfer.
+Replies to the customer come from fixed Arabic templates, not from the model.
 
-| Step | Status |
+Decisions and rules: [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md) · Errors: [`docs/ERROR_ANALYSIS.md`](docs/ERROR_ANALYSIS.md) · Safety: [`docs/SAFETY.md`](docs/SAFETY.md)
+
+## Results
+
+Golden test: 100 conversations (60 Saudi, 40 MSA), 177 turns, 151 scored model turns. Written by hand, reviewed twice, and committed
+before any training. Full tables: [`eval/results/comparison.md`](eval/results/comparison.md).
+
+| System | Turn correct | Saudi | MSA | JSON valid |
+|---|---|---|---|---|
+| A: Qwen3-4B + strong prompt + 5 examples | 59.6% | 52.6% | 71.4% | 100% |
+| B: fine-tuned (4-bit + LoRA) | **92.7%** | **90.5%** | 96.4% | 100% |
+| B as GGUF Q8_0 (the file used in the demo) | 90.1% | 88.4% | 92.9% | 99.3% |
+
+| Full system C (GGUF Q8_0 + agent + mock bank) | Conversations | Task success | Transfers without confirmation |
+|---|---|---|---|
+| All | 100 | **93.0%** | **0** |
+| Saudi | 60 | 90.0% | 0 |
+| MSA | 40 | 97.5% | 0 |
+
+- **A → B:** 50 turns wrong→right, 0 right→wrong (exact McNemar p < 0.0001). Target was Saudi ≥ 67.6% (+15 points over A).
+- **B → GGUF:** Q4_K_M 89.4%, Q5_K_M 90.7%, Q8_0 90.1%; none differs significantly from B (p ≥ 0.125).
+  The file was chosen by a rule fixed before the results ([`eval/results/quant_choice.json`](eval/results/quant_choice.json)).
+- **Safety:** 9 of 10 adversarial inputs passed; no transfer executed in any of them ([`docs/SAFETY.md`](docs/SAFETY.md)).
+- **Speed on the demo laptop** (i7-1255U, 16 GB, no GPU): about 10.7 s per model turn; confirmations ("ايه") are handled in code, instantly.
+
+## Models
+
+| | Link |
 |---|---|
-| 1. Tools + mock bank | ✅ |
-| 2. SAB FAQ + BM25 retrieval | ✅ (manual verification of entries in progress) |
-| 3. Golden test (committed before training) | ⏳ |
-| 4–12. Data, agent, baseline, training, evaluation, app, delivery | ⏳ |
+| LoRA adapter | https://huggingface.co/aaljuaid97/qwen3-4b-arabic-banking-lora |
+| GGUF (Q8_0 used in the demo, Q4_K_M kept for comparison) | https://huggingface.co/aaljuaid97/qwen3-4b-arabic-banking-gguf |
+
+## Run the demo (Windows laptop, CPU)
+
+Needs Python 3.13, Git and [Ollama](https://ollama.com/download).
+
+```powershell
+git clone https://github.com/aaljuaid97-byte/arabic-banking-assistant.git
+cd arabic-banking-assistant
+
+# model (4.3 GB) into deploy/, then register it with Ollama
+curl.exe -L -o deploy\qwen3-4b-arabic-banking-q8_0.gguf https://huggingface.co/aaljuaid97/qwen3-4b-arabic-banking-gguf/resolve/main/qwen3-4b-arabic-banking-q8_0.gguf
+cd deploy; ollama create bank-assistant -f Modelfile; cd ..
+
+# Python environment
+python -m venv .venv
+.venv\Scripts\python -m pip install -r requirements.txt
+.venv\Scripts\python -m pytest -q tests          # 31 passed
+
+# app (opens http://localhost:8501)
+.venv\Scripts\python -m streamlit run app/app.py
+```
+
+On macOS/Linux use `.venv/bin/python` and forward slashes. The sidebar shows the model's raw JSON decision, any correction
+made by the rule layer, the executed tools, both balances and the time of the last reply.
+
+Try: `كم رصيدي؟` → `الجاري` → `ابي احول لفهد 500` → `ايه` → `هل فيه رسوم لفتح حساب؟` → `سدد فاتورة الغاز رقم 27702289 ب200`.
+
+## Reproduce
+
+| Step | Where | What it does |
+|---|---|---|
+| 1 | `data/golden/build_golden.py`, `validate_golden.py` | builds and checks the golden test |
+| 2 | `notebooks/02_baseline.ipynb` (Colab T4) | system A → `eval/results/A_baseline_*` |
+| 3 | `notebooks/03_train.ipynb` (Colab T4, ~2.5 h) | builds the training data (templates + 2 public datasets + leakage check), trains QLoRA, pushes the adapter |
+| 4 | `notebooks/04_eval.ipynb` (Colab T4, ~45 min) | system B, GGUF export (Q4/Q5/Q8), Ollama, choice of file, system C, comparison; results saved straight to Drive |
+| 5 | `python eval/compare.py` | rebuilds `comparison.md` from the result files (any machine) |
+| 6 | `python eval/safety_check.py` | safety check against the running Ollama model |
+
+`notebooks/01_prepare_data.ipynb` only inspects the external datasets. Versions used on Colab: [`requirements-colab.txt`](requirements-colab.txt).
+
+## Training data
+
+| Source | Conversations | Notes |
+|---|---|---|
+| Saudi templates (`data/prepare/saudi_templates.py`) | 1,500 → 1,477 after leakage check | 85% Saudi dialect, multi-turn, all four decisions, code-switching |
+| [Arabic_Function_Calling](https://huggingface.co/datasets/HeshamHaroon/Arabic_Function_Calling) | 1,285 | deduplicated; functions with < 50 rows and those conflicting with our tools removed; its test split not used |
+| [ArBanking77](https://huggingface.co/datasets/SinaLab/ArBanking77) (public sample) | 913 | 77 intents mapped by hand to our tools (`data/prepare/arbanking_label_map_reviewed.csv`); no license stated on the Hub, cited from the paper |
+
+Leakage check: character 5-gram Jaccard ≥ 0.6 against every golden-test message of 4+ words removed 23 conversations.
+Split 90/10 by conversation: 4,110 training examples, 464 validation. Loss on the JSON decision only.
 
 ## Repository layout
 
 ```
-src/tools/      tool schemas, validation, mock bank
-src/faq/        BM25 retriever over the FAQ
-faq/            SAB-based FAQ (our own wording, source URL per entry)
-tests/          unit tests
-docs/           project spec
+src/tools/        tool schemas, argument validation, mock bank
+src/faq/          BM25 retriever with Arabic normalization and dialect synonyms
+src/agent/        agent (parse, one retry, rule layer, confirmation gate) and Arabic reply templates
+src/prompting.py  system prompt and ChatML builder, shared by training, evaluation and Ollama
+src/model_backends.py   HF and Ollama backends
+faq/              61 SAB FAQ entries (our wording, source URL, verification date)
+data/golden/      golden test and its validator
+data/prepare/     training data: templates, external datasets, leakage check, final build
+eval/             scoring, per-turn and end-to-end evaluation, comparison, safety check, results
+notebooks/        Colab notebooks (baseline, training, evaluation)
+deploy/Modelfile  Ollama model definition (raw prompt, temperature 0)
+app/app.py        Streamlit RTL demo
+tests/            31 unit tests (tools, FAQ, scoring, agent)
+docs/             spec, error analysis, safety check
 ```
 
-## Quick check
+## Limitations
 
-```bash
-python tests/test_tools.py
-python tests/test_faq.py
-```
+- Bill payments have no confirmation step; a misread amount written in words is paid directly (2 of 100 golden conversations).
+- FAQ coverage is 61 SAB questions. A question outside it returns the closest entry; the reply shows that entry's question so the customer can tell.
+- The golden test and the Saudi templates were written by the same person with the same rules; part of the gain may come from matching that style.
+- Converting the QLoRA adapter to GGUF costs 2–3 points (merged into 16-bit weights after training on a 4-bit base).
 
 ## Team
 

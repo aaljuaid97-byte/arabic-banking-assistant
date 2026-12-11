@@ -1,0 +1,14 @@
+# Google Colab, T4 GPU. Versions printed by the notebooks on the days they ran.
+# Colab ships torch; these are the versions it had.
+#
+# 03_train.ipynb (training, 2026-12-09)
+#   unsloth==2026.12.5  transformers==5.17.0  torch==2.14.1+cu130  triton==3.8.0
+# 04_eval.ipynb (evaluation + GGUF export, 2026-12-11)
+#   unsloth==2026.12.6  transformers==5.18.0  torch==2.14.1+cu130  triton==3.8.0
+#   llama.cpp b13121 (installed by unsloth for GGUF conversion), ollama (latest install script)
+#
+# The notebooks install with: pip install unsloth datasets
+# System B was evaluated on 2026-12-09 and again on 2026-12-11 with the two version sets above:
+# identical results (turn accuracy 92.7%).
+unsloth==2026.12.6
+datasets

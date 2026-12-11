@@ -1,0 +1,4 @@
+# Laptop: demo app, evaluation scripts, tests (Python 3.13, Windows 11, CPU only).
+# The core code (src/, eval/, data/) uses only the Python standard library.
+streamlit==1.68.0
+pytest==9.2.0
