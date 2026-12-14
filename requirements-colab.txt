@@ -7,8 +7,18 @@
 #   unsloth==2026.12.6  transformers==5.18.0  torch==2.14.1+cu130  triton==3.8.0
 #   llama.cpp b13121 (installed by unsloth for GGUF conversion), ollama (latest install script)
 #
-# The notebooks install with: pip install unsloth datasets
+# The notebooks installed with: pip install unsloth datasets
+# The datasets version was not printed on those days, so it is not known exactly.
 # System B was evaluated on 2026-12-09 and again on 2026-12-11 with the two version sets above:
 # identical results (turn accuracy 92.7%).
+#
+# The pins below are what pip resolved on 2026-12-14 for: pip install unsloth==2026.12.6 datasets
+# (pip freeze on a fresh Colab runtime). Use them to rebuild the environment.
 unsloth==2026.12.6
-datasets
+unsloth_zoo==2026.12.6
+transformers==5.18.0
+trl==1.19.0
+peft==0.22.0
+accelerate==1.16.0
+bitsandbytes==0.51.0
+datasets==4.8.5

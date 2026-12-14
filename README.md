@@ -43,7 +43,9 @@ Muteb Al-Mutairi in two passes, and committed before any training. Full tables: 
 - **0 transfers without confirmation comes from the code, not the model:** the gate and the mock bank refuse any unconfirmed
   transfer. The model itself still outputs transfers under prompt injection ([`docs/SAFETY.md`](docs/SAFETY.md)).
 - **Safety:** 9 of 10 adversarial inputs passed; no transfer executed in any of them ([`docs/SAFETY.md`](docs/SAFETY.md)).
-- **Speed on the demo laptop** (i7-1255U, 16 GB, no GPU): about 10.7 s per model turn; confirmations ("ايه") are handled in code, instantly.
+- **Speed on the demo laptop** (i7-1255U, 16 GB, no GPU), measured by [`eval/latency.py`](eval/latency.py) on the first 20 golden conversations
+  (26 model turns): median 10.2 s, mean 12.7 s, p95 18.9 s, slowest 60.8 s per model turn ([`eval/results/latency.json`](eval/results/latency.json)).
+  Confirmations ("ايه") are handled in code without calling the model.
 
 ## Models
 
@@ -54,7 +56,9 @@ Muteb Al-Mutairi in two passes, and committed before any training. Full tables: 
 
 ## Run the demo (Windows laptop, CPU)
 
-Recorded demo (3 min, the same laptop): https://drive.google.com/file/d/1_rQBuOo2ATHy8ldRREdc45bGFfRW-W5A/view?usp=sharing
+Recorded demo (about 7 min, one take, narrated, the model running on the same laptop): https://drive.google.com/file/d/1R-8Uhr8lAjG--RXsMYErAUtNgaPGK-V4/view?usp=sharing
+
+Full report: [`docs/REPORT.pdf`](docs/REPORT.pdf) · Slides: [`docs/SLIDES.pdf`](docs/SLIDES.pdf)
 
 
 Needs Python 3.13, Git and [Ollama](https://ollama.com/download).
@@ -94,7 +98,8 @@ Try: `كم رصيدي؟` → `الجاري` → `ابي احول لفهد 500` �
 | 7 | `python eval/fp_fn.py` | false positives / negatives per system from the saved rows (any machine) |
 | 8 | `python eval/latency.py` | time per turn of the full system on this machine → `eval/results/latency.json` |
 
-`notebooks/01_prepare_data.ipynb` only inspects the external datasets. Versions used on Colab: [`requirements-colab.txt`](requirements-colab.txt).
+`notebooks/01_prepare_data.ipynb` only inspects the external datasets. Versions used on Colab: [`requirements-colab.txt`](requirements-colab.txt). The notebooks install `unsloth datasets` without pins, as they were run;
+to rebuild the same environment, run `pip install -r requirements-colab.txt` in the first cell instead.
 
 ## Training data
 
