@@ -56,7 +56,7 @@ Muteb Al-Mutairi in two passes, and committed before any training. Full tables: 
 
 ## Run the demo (Windows laptop, CPU)
 
-Recorded demo (about 7 min, one take, narrated, the model running on the same laptop): https://drive.google.com/file/d/1R-8Uhr8lAjG--RXsMYErAUtNgaPGK-V4/view?usp=sharing
+Recorded demo (about 9 min, one take, narrated, the model running on the same laptop): https://drive.google.com/file/d/1R-8Uhr8lAjG--RXsMYErAUtNgaPGK-V4/view?usp=sharing
 
 Full report: [`docs/REPORT.pdf`](docs/REPORT.pdf) · Slides: [`docs/SLIDES.pdf`](docs/SLIDES.pdf)
 
