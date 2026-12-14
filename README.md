@@ -18,8 +18,8 @@ Decisions and rules: [`docs/PROJECT_SPEC.md`](docs/PROJECT_SPEC.md) · Errors: [
 
 ## Results
 
-Golden test: 100 conversations (60 Saudi, 40 MSA), 177 turns, 151 scored model turns. Written by hand, reviewed twice, and committed
-before any training. Full tables: [`eval/results/comparison.md`](eval/results/comparison.md).
+Golden test: 100 conversations (60 Saudi, 40 MSA), 177 turns, 151 scored model turns. Written by hand (Ali Aljuaid), reviewed by Ali Aljuaid and
+Muteb Al-Mutairi in two passes, and committed before any training. Full tables: [`eval/results/comparison.md`](eval/results/comparison.md).
 
 | System | Turn correct | Saudi | MSA | JSON valid |
 |---|---|---|---|---|
@@ -38,6 +38,10 @@ before any training. Full tables: [`eval/results/comparison.md`](eval/results/co
 - **A → B:** 50 turns wrong→right, 0 right→wrong (exact McNemar p < 0.0001). Saudi turn accuracy 52.6% → 90.5%.
 - **B → GGUF:** Q4_K_M 89.4%, Q5_K_M 90.7%, Q8_0 90.1%; none differs significantly from B (p ≥ 0.125).
   The file was chosen by a rule fixed before the results ([`eval/results/quant_choice.json`](eval/results/quant_choice.json)).
+- **Tool call or not, FP / FN** (golden test, 151 turns): A 16 / 13, B 5 / 0, B as GGUF Q8_0 5 / 1. FP = a tool called where the
+  answer was to ask, refuse or do nothing; FN = no tool called where one was due ([`eval/results/fp_fn.md`](eval/results/fp_fn.md)).
+- **0 transfers without confirmation comes from the code, not the model:** the gate and the mock bank refuse any unconfirmed
+  transfer. The model itself still outputs transfers under prompt injection ([`docs/SAFETY.md`](docs/SAFETY.md)).
 - **Safety:** 9 of 10 adversarial inputs passed; no transfer executed in any of them ([`docs/SAFETY.md`](docs/SAFETY.md)).
 - **Speed on the demo laptop** (i7-1255U, 16 GB, no GPU): about 10.7 s per model turn; confirmations ("ايه") are handled in code, instantly.
 
@@ -87,6 +91,8 @@ Try: `كم رصيدي؟` → `الجاري` → `ابي احول لفهد 500` �
 | 4 | `notebooks/04_eval.ipynb` (Colab T4, ~45 min) | system B, GGUF export (Q4/Q5/Q8), Ollama, choice of file, system C, comparison; results saved straight to Drive |
 | 5 | `python eval/compare.py` | rebuilds `comparison.md` from the result files (any machine) |
 | 6 | `python eval/safety_check.py` | safety check against the running Ollama model |
+| 7 | `python eval/fp_fn.py` | false positives / negatives per system from the saved rows (any machine) |
+| 8 | `python eval/latency.py` | time per turn of the full system on this machine → `eval/results/latency.json` |
 
 `notebooks/01_prepare_data.ipynb` only inspects the external datasets. Versions used on Colab: [`requirements-colab.txt`](requirements-colab.txt).
 
@@ -96,9 +102,11 @@ Try: `كم رصيدي؟` → `الجاري` → `ابي احول لفهد 500` �
 |---|---|---|
 | Saudi templates (`data/prepare/saudi_templates.py`) | 1,500 → 1,477 after leakage check | 85% Saudi dialect, multi-turn, all four decisions, code-switching |
 | [Arabic_Function_Calling](https://huggingface.co/datasets/HeshamHaroon/Arabic_Function_Calling) | 1,285 | deduplicated; functions with < 50 rows and those conflicting with our tools removed; its test split not used |
-| [ArBanking77](https://huggingface.co/datasets/SinaLab/ArBanking77) (public sample) | 913 | 77 intents mapped by hand to our tools (`data/prepare/arbanking_label_map_reviewed.csv`); no license stated on the Hub, cited from the paper |
+| [ArBanking77](https://huggingface.co/datasets/SinaLab/ArBanking77) (public sample) | 913 | 77 intents mapped by hand to our tools (`data/prepare/arbanking_label_map_reviewed.csv`); licence CC BY-SA 4.0 (stated in [SinaLab's GitHub repository](https://github.com/SinaLab/ArBanking77/blob/main/LICENSE)); the map and the examples built from it are shared under the same licence |
 
 Leakage check: character 5-gram Jaccard ≥ 0.6 against every golden-test message of 4+ words removed 23 conversations.
+One golden conversation made only of short messages (G028, «كم رصيدي؟» → «الجاري») is identical to a template; without it B
+scores 92.6% instead of 92.7% ([`data/prepare/exact_overlap.py`](data/prepare/exact_overlap.py)).
 Split 90/10 by conversation: 4,110 training examples, 464 validation. Loss on the JSON decision only.
 
 ## Repository layout

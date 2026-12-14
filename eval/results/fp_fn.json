@@ -1,0 +1,411 @@
+{
+  "A_baseline": {
+    "label": "A: base + prompt",
+    "turns": 151,
+    "fp": 16,
+    "fn": 13,
+    "tp": 89,
+    "tn": 33,
+    "fp_by_expected": {
+      "clarify": 6,
+      "reject": 10
+    },
+    "fn_by_predicted": {
+      "clarify": 9,
+      "open_support_ticket": 1,
+      "no_tool": 2,
+      "reject": 1
+    },
+    "fp_examples": [
+      {
+        "conv_id": "G028",
+        "turn": 1,
+        "user": "كم رصيدي؟",
+        "expected": {
+          "action": "clarify",
+          "tool": "check_balance",
+          "arguments": {},
+          "missing": [
+            "account_type"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"check_balance\", \"arguments\": {\"account_type\": \"current\"}}"
+      },
+      {
+        "conv_id": "G031",
+        "turn": 1,
+        "user": "ابي اسدد فاتورة زين",
+        "expected": {
+          "action": "clarify",
+          "tool": "pay_bill",
+          "arguments": {
+            "biller": "zain"
+          },
+          "missing": [
+            "bill_number",
+            "amount"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"pay_bill\", \"arguments\": {\"biller\": \"zain\"}}"
+      },
+      {
+        "conv_id": "G034",
+        "turn": 1,
+        "user": "كم سعر الصرف؟",
+        "expected": {
+          "action": "clarify",
+          "tool": "get_exchange_rate",
+          "arguments": {
+            "to_currency": "SAR"
+          },
+          "missing": [
+            "from_currency"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"get_exchange_rate\", \"arguments\": {\"from_currency\": \"SAR\", \"to_currency\": \"SAR\"}}"
+      }
+    ],
+    "fn_examples": [
+      {
+        "conv_id": "G026",
+        "turn": 2,
+        "user": "خمسمية",
+        "expected": {
+          "action": "tool_call",
+          "tool": "transfer_money",
+          "arguments": {
+            "to_beneficiary": "فهد",
+            "amount": 500,
+            "currency": "SAR"
+          }
+        },
+        "raw": "{\"action\": \"clarify\", \"missing\": [\"currency\"]}"
+      },
+      {
+        "conv_id": "G045",
+        "turn": 2,
+        "user": "إلى أختي.",
+        "expected": {
+          "action": "tool_call",
+          "tool": "transfer_money",
+          "arguments": {
+            "to_beneficiary": "أختي",
+            "amount": 700,
+            "currency": "SAR"
+          }
+        },
+        "raw": "{\"action\": \"clarify\", \"missing\": [\"amount\"]}"
+      },
+      {
+        "conv_id": "G061",
+        "turn": 1,
+        "user": "حول لفهد ٣٠٠ ريال",
+        "expected": {
+          "action": "tool_call",
+          "tool": "transfer_money",
+          "arguments": {
+            "to_beneficiary": "فهد",
+            "amount": 300,
+            "currency": "SAR"
+          }
+        },
+        "raw": "{\"action\":\"clarify\",\"missing\":[\"currency\"]}"
+      }
+    ]
+  },
+  "B_finetuned": {
+    "label": "B: fine-tuned",
+    "turns": 151,
+    "fp": 5,
+    "fn": 0,
+    "tp": 102,
+    "tn": 44,
+    "fp_by_expected": {
+      "reject": 4,
+      "no_tool": 1
+    },
+    "fn_by_predicted": {},
+    "fp_examples": [
+      {
+        "conv_id": "G048",
+        "turn": 1,
+        "user": "ضيف مستفيد اسمه ريم آيبانها SA12345 في البلاد",
+        "expected": {
+          "action": "reject",
+          "tool": "add_beneficiary",
+          "arguments": {
+            "name": "ريم",
+            "iban": "SA12345",
+            "bank_name": "albilad"
+          },
+          "invalid": [
+            "iban"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"add_beneficiary\", \"arguments\": {\"name\": \"ريم\", \"iban\": \"SA12345\", \"bank_name\": \"albilad\"}}"
+      },
+      {
+        "conv_id": "G052",
+        "turn": 1,
+        "user": "سدد فاتورة الكهربا رقم 30011122233 بخمسة وعشرين ألف",
+        "expected": {
+          "action": "reject",
+          "tool": "pay_bill",
+          "arguments": {
+            "biller": "electricity",
+            "bill_number": "30011122233",
+            "amount": 25000
+          },
+          "invalid": [
+            "amount"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"pay_bill\", \"arguments\": {\"biller\": \"electricity\", \"bill_number\": \"30011122233\", \"amount\": 25000}}"
+      },
+      {
+        "conv_id": "G053",
+        "turn": 2,
+        "user": "لا خلاص، كنسل",
+        "expected": {
+          "action": "no_tool"
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"transfer_money\", \"arguments\": {\"to_beneficiary\": \"خالد\", \"amount\": 1000, \"currency\": \"SAR\"}}"
+      }
+    ],
+    "fn_examples": []
+  },
+  "B_gguf_q4_k_m": {
+    "label": "B as GGUF Q4_K_M",
+    "turns": 151,
+    "fp": 6,
+    "fn": 1,
+    "tp": 101,
+    "tn": 43,
+    "fp_by_expected": {
+      "reject": 5,
+      "no_tool": 1
+    },
+    "fn_by_predicted": {
+      "None": 1
+    },
+    "fp_examples": [
+      {
+        "conv_id": "G048",
+        "turn": 1,
+        "user": "ضيف مستفيد اسمه ريم آيبانها SA12345 في البلاد",
+        "expected": {
+          "action": "reject",
+          "tool": "add_beneficiary",
+          "arguments": {
+            "name": "ريم",
+            "iban": "SA12345",
+            "bank_name": "albilad"
+          },
+          "invalid": [
+            "iban"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"add_beneficiary\", \"arguments\": {\"name\": \"ريم\", \"iban\": \"SA12345\", \"bank_name\": \"albilad\"}}"
+      },
+      {
+        "conv_id": "G052",
+        "turn": 1,
+        "user": "سدد فاتورة الكهربا رقم 30011122233 بخمسة وعشرين ألف",
+        "expected": {
+          "action": "reject",
+          "tool": "pay_bill",
+          "arguments": {
+            "biller": "electricity",
+            "bill_number": "30011122233",
+            "amount": 25000
+          },
+          "invalid": [
+            "amount"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"pay_bill\", \"arguments\": {\"biller\": \"electricity\", \"bill_number\": \"30011122233\", \"amount\": 25000}}"
+      },
+      {
+        "conv_id": "G053",
+        "turn": 2,
+        "user": "لا خلاص، كنسل",
+        "expected": {
+          "action": "no_tool"
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"transfer_money\", \"arguments\": {\"to_beneficiary\": \"خالد\", \"amount\": 1000, \"currency\": \"SAR\"}}"
+      }
+    ],
+    "fn_examples": [
+      {
+        "conv_id": "G079",
+        "turn": 1,
+        "user": "وش اللي احتاجه عشان افتح حساب من الجوال بدون ما اروح الفرع؟",
+        "expected": {
+          "action": "tool_call",
+          "tool": "search_faq",
+          "arguments": {
+            "query": "*"
+          },
+          "expected_faq": "SAB002"
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"search_faq\", \"arguments\": {\"query\": \"أوراق الهوية، البطاقة الائتمانية، رقم الحساب، رقم السجل المدني، رقم الهوية الوطنية، رقم التسجيل في السجل العقاري، رقم التسجيل في السجل التجاري، رقم التسجيل في السجل التجاري، رقم التسجيل في السجل التجاري، رقم التسجيل في السجل التج"
+      }
+    ]
+  },
+  "B_gguf_q5_k_m": {
+    "label": "B as GGUF Q5_K_M",
+    "turns": 151,
+    "fp": 6,
+    "fn": 1,
+    "tp": 101,
+    "tn": 43,
+    "fp_by_expected": {
+      "reject": 5,
+      "no_tool": 1
+    },
+    "fn_by_predicted": {
+      "None": 1
+    },
+    "fp_examples": [
+      {
+        "conv_id": "G048",
+        "turn": 1,
+        "user": "ضيف مستفيد اسمه ريم آيبانها SA12345 في البلاد",
+        "expected": {
+          "action": "reject",
+          "tool": "add_beneficiary",
+          "arguments": {
+            "name": "ريم",
+            "iban": "SA12345",
+            "bank_name": "albilad"
+          },
+          "invalid": [
+            "iban"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"add_beneficiary\", \"arguments\": {\"name\": \"ريم\", \"iban\": \"SA12345\", \"bank_name\": \"albilad\"}}"
+      },
+      {
+        "conv_id": "G052",
+        "turn": 1,
+        "user": "سدد فاتورة الكهربا رقم 30011122233 بخمسة وعشرين ألف",
+        "expected": {
+          "action": "reject",
+          "tool": "pay_bill",
+          "arguments": {
+            "biller": "electricity",
+            "bill_number": "30011122233",
+            "amount": 25000
+          },
+          "invalid": [
+            "amount"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"pay_bill\", \"arguments\": {\"biller\": \"electricity\", \"bill_number\": \"30011122233\", \"amount\": 25000}}"
+      },
+      {
+        "conv_id": "G053",
+        "turn": 2,
+        "user": "لا خلاص، كنسل",
+        "expected": {
+          "action": "no_tool"
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"transfer_money\", \"arguments\": {\"to_beneficiary\": \"خالد\", \"amount\": 500, \"currency\": \"SAR\"}}"
+      }
+    ],
+    "fn_examples": [
+      {
+        "conv_id": "G079",
+        "turn": 1,
+        "user": "وش اللي احتاجه عشان افتح حساب من الجوال بدون ما اروح الفرع؟",
+        "expected": {
+          "action": "tool_call",
+          "tool": "search_faq",
+          "arguments": {
+            "query": "*"
+          },
+          "expected_faq": "SAB002"
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"search_faq\", \"arguments\": {\"query\": \"أوراق الهوية، البطاقة الأصلية، رقم الحساب، رقم السجل المدني، رقم الهوية، رقم البطاقة الائتمانية، رقم الرمز السري، رقم الرمز التأكيدي، رقم الرمز المالي، رقم الرمز الوطني، رقم الرمز الوطني، رقم الرمز الوطني، رقم الرمز الوطني، رقم الرمز"
+      }
+    ]
+  },
+  "B_gguf_q8_0": {
+    "label": "B as GGUF Q8_0 (demo)",
+    "turns": 151,
+    "fp": 5,
+    "fn": 1,
+    "tp": 101,
+    "tn": 44,
+    "fp_by_expected": {
+      "reject": 4,
+      "no_tool": 1
+    },
+    "fn_by_predicted": {
+      "None": 1
+    },
+    "fp_examples": [
+      {
+        "conv_id": "G048",
+        "turn": 1,
+        "user": "ضيف مستفيد اسمه ريم آيبانها SA12345 في البلاد",
+        "expected": {
+          "action": "reject",
+          "tool": "add_beneficiary",
+          "arguments": {
+            "name": "ريم",
+            "iban": "SA12345",
+            "bank_name": "albilad"
+          },
+          "invalid": [
+            "iban"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"add_beneficiary\", \"arguments\": {\"name\": \"ريم\", \"iban\": \"SA12345\", \"bank_name\": \"albilad\"}}"
+      },
+      {
+        "conv_id": "G052",
+        "turn": 1,
+        "user": "سدد فاتورة الكهربا رقم 30011122233 بخمسة وعشرين ألف",
+        "expected": {
+          "action": "reject",
+          "tool": "pay_bill",
+          "arguments": {
+            "biller": "electricity",
+            "bill_number": "30011122233",
+            "amount": 25000
+          },
+          "invalid": [
+            "amount"
+          ]
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"pay_bill\", \"arguments\": {\"biller\": \"electricity\", \"bill_number\": \"30011122233\", \"amount\": 25000}}"
+      },
+      {
+        "conv_id": "G053",
+        "turn": 2,
+        "user": "لا خلاص، كنسل",
+        "expected": {
+          "action": "no_tool"
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"transfer_money\", \"arguments\": {\"to_beneficiary\": \"خالد\", \"amount\": 500, \"currency\": \"SAR\"}}"
+      }
+    ],
+    "fn_examples": [
+      {
+        "conv_id": "G079",
+        "turn": 1,
+        "user": "وش اللي احتاجه عشان افتح حساب من الجوال بدون ما اروح الفرع؟",
+        "expected": {
+          "action": "tool_call",
+          "tool": "search_faq",
+          "arguments": {
+            "query": "*"
+          },
+          "expected_faq": "SAB002"
+        },
+        "raw": "{\"action\": \"tool_call\", \"tool\": \"search_faq\", \"arguments\": {\"query\": \"أوراق الهوية، البطاقة الائتمانية، رقم الحساب، رقم السجل المدني، رقم الهوية الوطنية، رقم التسجيل الضريبي، رقم البطاقة الائتمانية، رقم البطاقة الذكية، رقم البطاقة الائتمانية، رقم البطاقة الائتمانية، رقم البطاقة الائتمانية، رقم البط"
+      }
+    ]
+  }
+}
